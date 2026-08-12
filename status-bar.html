@@ -1,0 +1,398 @@
+<div id="xq-statusbar" class="xq-root">
+<style>
+.xq-root{--xq-bg:#0f141d;--xq-panel:#161d2a;--xq-line:#26324a;--xq-text:#dbe4f0;--xq-dim:#8ba3bd;--xq-acc:#6ebeff;--xq-warn:#e8c46a;--xq-bad:#e06a7a;--xq-ok:#5bd6a0;box-sizing:border-box;color:var(--xq-text);background:linear-gradient(160deg,#10141c,#16212e 65%,#0f2233);border:1px solid var(--xq-line);border-radius:12px;padding:12px;margin:8px 0;font-family:'Microsoft YaHei','PingFang SC',sans-serif;font-size:13px;line-height:1.55;max-width:100%}
+.xq-root *,.xq-root *::before,.xq-root *::after{box-sizing:border-box}
+.xq-root .xq-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--xq-line);margin-bottom:8px}
+.xq-root .xq-title{font-weight:700;letter-spacing:2px;color:#fff}
+.xq-root .xq-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(110,190,255,.08);border:1px solid rgba(110,190,255,.25);border-radius:999px;padding:1px 8px;color:var(--xq-dim);white-space:nowrap}
+.xq-root .xq-pill b{color:var(--xq-acc);font-weight:600}
+.xq-root .xq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.xq-root .xq-panel{background:rgba(255,255,255,.03);border:1px solid var(--xq-line);border-radius:10px;padding:8px 10px}
+.xq-root .xq-panel h4{margin:0 0 4px;font-size:12px;color:var(--xq-acc);font-weight:600;letter-spacing:1px}
+.xq-root .xq-row{display:flex;justify-content:space-between;gap:8px;padding:1px 0;font-size:12px}
+.xq-root .xq-row .k{color:var(--xq-dim);flex:0 0 auto}
+.xq-root .xq-row .v{color:var(--xq-text);text-align:right;min-width:0;word-break:break-all}
+.xq-root .xq-bar{position:relative;height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:3px 0 1px}
+.xq-root .xq-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .25s ease}
+.xq-root .xq-hp i{background:linear-gradient(90deg,#5bd6a0,#e8c46a)}
+.xq-root .xq-imp i{background:linear-gradient(90deg,#6ebeff,#f1fa8c)}
+.xq-root .xq-gut i{background:linear-gradient(90deg,#e8c46a,#e06a7a)}
+.xq-root .xq-gut i.xq-over75{background:linear-gradient(90deg,#e06a7a,#ff5b6e)}
+.xq-root .xq-rolecard{background:rgba(255,255,255,.025);border:1px solid var(--xq-line);border-radius:10px;padding:8px 10px;min-width:0}
+.xq-root .xq-rc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.xq-root .xq-rc-name{font-weight:700;color:#fff;font-size:13px}
+.xq-root .xq-rel{font-size:11px;border-radius:6px;padding:0 6px;border:1px solid}
+.xq-root .xq-rel-无{color:var(--xq-dim);border-color:rgba(139,163,189,.4);background:rgba(139,163,189,.08)}
+.xq-root .xq-rel-拒绝{color:#ff9aa8;border-color:rgba(224,106,122,.5);background:rgba(224,106,122,.12)}
+.xq-root .xq-rel-交易{color:#ffd98a;border-color:rgba(232,196,106,.5);background:rgba(232,196,106,.10)}
+.xq-root .xq-rel-顺从{color:#8ad7ff;border-color:rgba(110,190,255,.5);background:rgba(110,190,255,.10)}
+.xq-root .xq-rel-忠诚{color:#7bf1a8;border-color:rgba(91,214,160,.5);background:rgba(91,214,160,.10)}
+.xq-root .xq-rel-性奴{color:#ff9ad5;border-color:rgba(255,154,213,.5);background:rgba(255,154,213,.10)}
+.xq-root .xq-stage{font-size:11px;border-radius:6px;padding:0 6px;border:1px solid rgba(90,214,160,.4);color:var(--xq-ok);background:rgba(90,214,160,.08)}
+.xq-root .xq-off{font-size:11px;border-radius:6px;padding:0 6px;border:1px solid rgba(255,255,255,.18);color:var(--xq-dim);background:rgba(255,255,255,.04)}
+.xq-root .xq-room{color:var(--xq-dim);font-size:11px;margin-bottom:4px}
+.xq-root .xq-rc-body{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px}
+.xq-root .xq-metric{min-width:110px;flex:1 1 110px}
+.xq-root .xq-ml{display:flex;justify-content:space-between;font-size:11px;color:var(--xq-dim)}
+.xq-root .xq-ml b{color:var(--xq-text);font-weight:600}
+.xq-root .xq-diam{min-width:110px;flex:1 1 110px}
+.xq-root .xq-diam .xq-ml b{font-size:12px}
+.xq-root .xq-diam-1{color:var(--xq-ok)}
+.xq-root .xq-diam-2{color:var(--xq-warn)}
+.xq-root .xq-diam-3{color:var(--xq-bad)}
+.xq-root .xq-bodyline{font-size:11px;color:var(--xq-dim)}
+.xq-root .xq-bodyline b{color:var(--xq-acc);font-weight:600;margin-right:4px}
+.xq-root .xq-bodyline span{color:var(--xq-text)}
+.xq-root details.xq-details{margin-top:4px}
+.xq-root details.xq-details summary{cursor:pointer;font-size:11px;color:var(--xq-acc);list-style:none}
+.xq-root details.xq-details summary::before{content:'▸ ';color:var(--xq-dim)}
+.xq-root details.xq-details[open] summary::before{content:'▾ '}
+.xq-root details.xq-details .xq-thought{margin-top:3px;font-size:11px;color:var(--xq-dim);font-style:italic;word-break:break-all}
+.xq-root .xq-empty,.xq-root .xq-wait{padding:18px;text-align:center;color:var(--xq-dim)}
+.xq-root .xq-wait b{color:var(--xq-acc)}
+.xq-root .xq-ability{font-size:11px;color:var(--xq-dim);padding:1px 0;word-break:break-all}
+.xq-root .xq-ability b{color:var(--xq-warn);font-weight:600}
+.xq-root .xq-lv{color:var(--xq-warn);font-weight:700}
+@media (max-width:520px){.xq-root{padding:8px}.xq-root .xq-grid{grid-template-columns:1fr}}
+</style>
+<div class="xq-wait" data-xq-state="loading">状态栏加载中…（需要 <b>Tavern Helper</b> 与 MVU 运行时）</div>
+<script>
+(function(){
+  var root = document.getElementById('xq-statusbar');
+  if (!root) return;
+  var loadingEl = root.querySelector('[data-xq-state="loading"]');
+  var timer = null;
+  var RELS = ['无', '拒绝', '交易', '顺从', '忠诚', '性奴'];
+  var RESERVED = { 世界: 1, 通讯网络: 1, 庇护所: 1, 伊甸一次性指令: 1, 房间: 1, 主线任务: 1, 临时NPC: 1, 楼层其他住户: 1 };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  function clampNum(v, lo, hi, def) {
+    var n = Number(v);
+    if (!Number.isFinite(n)) return def;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function text(v, def) {
+    if (v === undefined || v === null || v === '') return def !== undefined ? def : '';
+    return String(v);
+  }
+  function relClass(r) {
+    var i = RELS.indexOf(String(r).trim());
+    return i >= 0 ? RELS[i] : '无';
+  }
+  function isFemale(role) {
+    return role.肠道填充度 !== undefined || role.肛门直径 !== undefined || role.肛门 !== undefined;
+  }
+
+  function getMessageId() {
+    try {
+      if (typeof getCurrentMessageId === 'function') return getCurrentMessageId();
+    } catch (e) {}
+    try {
+      var m = window.location.hash.match(/message_id=(\d+)/);
+      if (m) return Number(m[1]);
+    } catch (e) {}
+    return 0;
+  }
+
+  function readStat() {
+    var mid = getMessageId();
+    try {
+      if (typeof Mvu !== 'undefined' && Mvu && typeof Mvu.getMvuData === 'function') {
+        var d = Mvu.getMvuData({ type: 'message', message_id: mid });
+        if (d && d.stat_data && typeof d.stat_data === 'object') return d.stat_data;
+      }
+    } catch (e) {}
+    try {
+      if (typeof getVariables === 'function') {
+        var vars = getVariables({ type: 'message', message_id: mid }) || {};
+        if (vars.stat_data && typeof vars.stat_data === 'object') return vars.stat_data;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function bar(label, valueNode, pct, cls, over) {
+    var wrap = el('div', 'xq-metric');
+    var ml = el('div', 'xq-ml');
+    ml.appendChild(el('span', null, label));
+    ml.appendChild(el('b', null, valueNode));
+    var track = el('div', 'xq-bar ' + cls);
+    var fill = el('i', null);
+    fill.style.width = pct + '%';
+    if (over) fill.className += ' xq-over75';
+    track.appendChild(fill);
+    wrap.appendChild(ml);
+    wrap.appendChild(track);
+    return wrap;
+  }
+
+  function diamCell(role) {
+    var d = clampNum(role.肛门直径, 0.5, 5.0, 1.0);
+    var cls = d > 2.5 ? 'xq-diam-3' : (d > 1.2 ? 'xq-diam-2' : 'xq-diam-1');
+    var wrap = el('div', 'xq-diam');
+    var ml = el('div', 'xq-ml');
+    ml.appendChild(el('span', null, '肛门直径'));
+    var b = el('b', cls, d.toFixed(1) + ' cm');
+    ml.appendChild(b);
+    wrap.appendChild(ml);
+    return wrap;
+  }
+
+  function bodyLines(role, female) {
+    var frag = document.createDocumentFragment();
+    var pairs = [['手部', role.手部], ['脚部', role.脚部], ['胸部', role.胸乳], ['私穴', role.私穴]];
+    if (female) pairs.push(['肛门', role.肛门 || '']);
+    pairs.forEach(function(p) {
+      var v = p[1];
+      if (v === undefined || v === null || v === '') return;
+      var line = el('div', 'xq-bodyline');
+      line.appendChild(el('b', null, p[0] + '：'));
+      line.appendChild(el('span', null, text(v)));
+      frag.appendChild(line);
+    });
+    return frag;
+  }
+
+  function roleCard(name, role) {
+    var card = el('div', 'xq-rolecard');
+    var top = el('div', 'xq-rc-top');
+    top.appendChild(el('span', 'xq-rc-name', text(role.姓名, name)));
+    var rel = el('span', 'xq-rel xq-rel-' + relClass(role.关系), relClass(role.关系));
+    top.appendChild(rel);
+    var stage = (role.登场状态 === '登场')
+      ? el('span', 'xq-stage', '登场')
+      : el('span', 'xq-off', '离场');
+    top.appendChild(stage);
+    card.appendChild(top);
+
+    var room = el('div', 'xq-room', text(role.所在房间, '位置未知'));
+    card.appendChild(room);
+
+    var body = el('div', 'xq-rc-body');
+    var hp = clampNum(role.健康, 0, 100, 100);
+    body.appendChild(bar('健康', hp + '%', hp, 'xq-hp'));
+    var imp = clampNum(role.秩序刻印, -20, 100, 0);
+    var impPct = Math.round((imp + 20) / 120 * 100);
+    body.appendChild(bar('秩序刻印', imp, impPct, 'xq-imp'));
+
+    var female = isFemale(role);
+    if (female) {
+      var fill = clampNum(role.肠道填充度, 0, 100, 0);
+      var over75 = fill > 75;
+      body.appendChild(bar('肠道填充度', fill + '%', fill, 'xq-gut', over75));
+      body.appendChild(diamCell(role));
+    }
+    card.appendChild(body);
+
+    var det = el('details', 'xq-details');
+    det.appendChild(el('summary', null, '身体详情'));
+    var detBody = el('div', null);
+    detBody.appendChild(bodyLines(role, female));
+    if (role.内心想法 && String(role.内心想法).trim()) {
+      detBody.appendChild(el('div', 'xq-thought', '「' + text(role.内心想法) + '」'));
+    }
+    det.appendChild(detBody);
+    card.appendChild(det);
+    return card;
+  }
+
+  function shelterPanel(stat) {
+    var s = stat.庇护所 || {};
+    var p = el('div', 'xq-panel');
+    p.appendChild(el('h4', null, '庇护所'));
+    var lv = el('div', 'xq-row');
+    lv.appendChild(el('span', 'k', '庇护所等级'));
+    lv.appendChild(el('span', 'v xq-lv', 'Lv.' + text(s.庇护所等级, '1')));
+    p.appendChild(lv);
+    if (s.今日投掷点数) {
+      var r1 = el('div', 'xq-row');
+      r1.appendChild(el('span', 'k', '今日投掷'));
+      r1.appendChild(el('span', 'v', text(s.今日投掷点数)));
+      p.appendChild(r1);
+    }
+    if (s.距离上次升级) {
+      var r2 = el('div', 'xq-row');
+      r2.appendChild(el('span', 'k', '上次升级'));
+      r2.appendChild(el('span', 'v', text(s.距离上次升级)));
+      p.appendChild(r2);
+    }
+    var abilities = s.庇护所能力 || {};
+    var names = Object.keys(abilities);
+    if (names.length) {
+      var det = el('details', 'xq-details');
+      det.appendChild(el('summary', null, '庇护所能力（' + names.length + '）'));
+      var db = el('div', null);
+      names.forEach(function(n) {
+        var a = abilities[n] || {};
+        var line = el('div', 'xq-ability');
+        line.appendChild(el('b', null, n + '：'));
+        line.appendChild(document.createTextNode(text(a.desc || a.name || '')));
+        db.appendChild(line);
+      });
+      det.appendChild(db);
+      p.appendChild(det);
+    }
+    return p;
+  }
+
+  function taskPanel(mt) {
+    if (!mt || typeof mt !== 'object') return null;
+    var p = el('div', 'xq-panel');
+    p.appendChild(el('h4', null, '主线任务'));
+    var row = el('div', 'xq-row');
+    row.appendChild(el('span', 'k', '当前阶段'));
+    row.appendChild(el('span', 'v', text(mt.当前阶段, '未知')));
+    p.appendChild(row);
+    var goals = mt.阶段目标 || {};
+    var idx = 0;
+    Object.keys(goals).forEach(function(g) {
+      var goal = goals[g] || {};
+      var cur = clampNum(goal.当前值, 0, 9999, 0);
+      var target = clampNum(goal.目标值, 1, 9999, 1);
+      var done = false;
+      var st = mt.目标完成状态 || {};
+      if (st[String(idx)] === true || st[g] === true) done = true;
+      idx++;
+      var r = el('div', 'xq-row');
+      r.appendChild(el('span', 'k', g));
+      r.appendChild(el('span', 'v', (done ? '✓ ' : '') + cur + '/' + target));
+      p.appendChild(r);
+    });
+    var intel = mt.情报碎片 || {};
+    var counts = { 未探索: 0, 已探索: 0, 已完成: 0 };
+    Object.keys(intel).forEach(function(k) {
+      var s = intel[k] && intel[k].状态;
+      if (counts[s] !== undefined) counts[s]++;
+    });
+    var rr = el('div', 'xq-row');
+    rr.appendChild(el('span', 'k', '情报碎片'));
+    rr.appendChild(el('span', 'v', '未' + counts.未探索 + ' / 探' + counts.已探索 + ' / 完' + counts.已完成));
+    p.appendChild(rr);
+    return p;
+  }
+
+  function netPanel(net) {
+    if (!net || typeof net !== 'object') return null;
+    var p = el('div', 'xq-panel');
+    p.appendChild(el('h4', null, '通讯网络'));
+    [['公共通信网', net.公共通信网], ['伊甸内网', net.伊甸内网], ['外部链路', net.外部链路]].forEach(function(x) {
+      if (x[1] === undefined || x[1] === null || x[1] === '') return;
+      var r = el('div', 'xq-row');
+      r.appendChild(el('span', 'k', x[0]));
+      r.appendChild(el('span', 'v', text(x[1])));
+      p.appendChild(r);
+    });
+    return p;
+  }
+
+  function render() {
+    var stat = readStat();
+    if (!stat) {
+      if (loadingEl) loadingEl.textContent = '未读取到 stat_data：请先发送一条消息完成变量初始化。';
+      return;
+    }
+    if (loadingEl) loadingEl.remove();
+
+    var frag = document.createDocumentFragment();
+    var top = el('div', 'xq-top');
+    top.appendChild(el('span', 'xq-title', '❄ 末世寒冬 · 星穹秩序'));
+    var w = stat.世界 || {};
+    if (w.日期) top.appendChild(el('span', 'xq-pill', '日期 <b>' + text(w.日期) + '</b>'));
+    if (w.时间) top.appendChild(el('span', 'xq-pill', '时间 <b>' + text(w.时间) + '</b>'));
+    if (w.末日天数 !== undefined) top.appendChild(el('span', 'xq-pill', '末日第 <b>' + text(w.末日天数) + '</b> 天'));
+    frag.appendChild(top);
+
+    var grid = el('div', 'xq-grid');
+    grid.appendChild(shelterPanel(stat));
+    var net = netPanel(stat.通讯网络);
+    if (net) grid.appendChild(net);
+    var task = taskPanel(stat.主线任务);
+    if (task) grid.appendChild(task);
+    frag.appendChild(grid);
+
+    var roles = el('div', 'xq-grid');
+    Object.keys(stat).forEach(function(k) {
+      if (RESERVED[k]) return;
+      var role = stat[k];
+      if (!role || typeof role !== 'object') return;
+      if (role.登场状态 === undefined && role.健康 === undefined) return;
+      roles.appendChild(roleCard(k, role));
+    });
+    var temp = stat.临时NPC || {};
+    Object.keys(temp).forEach(function(k) {
+      var role = temp[k];
+      if (!role || typeof role !== 'object') return;
+      roles.appendChild(roleCard(k, role));
+    });
+    frag.appendChild(roles);
+
+    var floor = stat.楼层其他住户;
+    if (floor && (floor.言语 || floor.行为)) {
+      var fp = el('div', 'xq-panel');
+      fp.appendChild(el('h4', null, '楼层其他住户'));
+      if (floor.言语) {
+        var r1 = el('div', 'xq-row');
+        r1.appendChild(el('span', 'k', '言语'));
+        r1.appendChild(el('span', 'v', text(floor.言语)));
+        fp.appendChild(r1);
+      }
+      if (floor.行为) {
+        var r2 = el('div', 'xq-row');
+        r2.appendChild(el('span', 'k', '行为'));
+        r2.appendChild(el('span', 'v', text(floor.行为)));
+        fp.appendChild(r2);
+      }
+      frag.appendChild(fp);
+    }
+
+    root.appendChild(frag);
+  }
+
+  function scheduleRender() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(render, 250);
+  }
+
+  function bindEvents() {
+    try {
+      if (typeof eventOn !== 'function') return;
+      var ev = (typeof Mvu !== 'undefined' && Mvu && Mvu.events) ? Mvu.events : null;
+      if (ev) {
+        if (ev.VARIABLE_UPDATE_ENDED) eventOn(ev.VARIABLE_UPDATE_ENDED, scheduleRender);
+        if (ev.VARIABLE_INITIALIZED) eventOn(ev.VARIABLE_INITIALIZED, scheduleRender);
+      }
+      if (typeof tavern_events !== 'undefined' && tavern_events) {
+        if (tavern_events.MESSAGE_UPDATED) eventOn(tavern_events.MESSAGE_UPDATED, scheduleRender);
+        if (tavern_events.MESSAGE_RECEIVED) eventOn(tavern_events.MESSAGE_RECEIVED, scheduleRender);
+      }
+    } catch (e) {}
+  }
+
+  function boot() {
+    var tries = 0;
+    function attempt() {
+      var hasMvu = (typeof Mvu !== 'undefined' && Mvu && typeof Mvu.getMvuData === 'function');
+      var hasData = !!readStat();
+      if (hasData || (hasMvu && tries >= 3)) {
+        bindEvents();
+        render();
+        return;
+      }
+      tries++;
+      if (tries >= 12) {
+        if (loadingEl) loadingEl.textContent = '状态栏等待 MVU 数据中…（请先发送消息）';
+        return;
+      }
+      setTimeout(attempt, 400);
+    }
+    attempt();
+  }
+  boot();
+})();
+</script>
+</div>
